@@ -1,6 +1,6 @@
 import "dotenv/config.js";
 import { z } from "zod";
-import { schema } from "./config";
+import { schema } from "./schemas/env";
 
 export type Env = z.infer<typeof schema>;
 

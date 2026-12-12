@@ -4,6 +4,7 @@ import { parseEnv } from "../env";
 const env = {
   PORT: "5000",
   NODE_ENV: "development",
+  DATABASE_URL: "postgresql://postgres:leunamme5002$@localhost:5432/bloom_test",
   CLIENT_ORIGIN: "http://localhost:3000",
   SESSION_SECRET: "x".repeat(32),
 };
@@ -33,6 +34,14 @@ describe("ParseEnv", () => {
     expect(() => parseEnv({ ...env, NODE_ENV: "staging" })).toThrow();
   });
   it("rejects a CLIENT_ORIGIN that isnt a url", () => {
-    expect(() => parseEnv({ ...env, CLIENT_ORIGIN: "not-a-url" }));
+    expect(() => parseEnv({ ...env, CLIENT_ORIGIN: "not-a-url" })).toThrow();
+  });
+  it("fails without DATABASE_URL", () => {
+    const { DATABASE_URL: _omit, ...rest } = env;
+    expect(() => parseEnv({ ...rest })).toThrow();
+  });
+  it("accepts a postgres url", () => {
+    const url = "example@posgres.com";
+    expect(() => parseEnv({ ...env, DATABASE_URL: url })).toThrow();
   });
 });

@@ -11,7 +11,6 @@ export const validate = <T extends ZodType>(
         path: i.path.join("."),
         message: i.message,
       }));
-
       res.status(400).json({ error: "Validation Failed", details });
       return;
     }
