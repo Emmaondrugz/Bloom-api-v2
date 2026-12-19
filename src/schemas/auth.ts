@@ -1,14 +1,14 @@
 import { z } from "zod";
 
 export const signupSchema = z.object({
-  email: z.email().toLowerCase().trim(),
+  email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(8).max(72),
 });
 
 export type SignupInput = z.infer<typeof signupSchema>;
 
 export const loginSchema = z.object({
-  email: z.email().toLowerCase().trim(),
+  email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(1),
 });
 

@@ -1,8 +1,13 @@
 import express, { type ErrorRequestHandler } from "express";
 import { router as authRouter } from "./routes/auth";
 import { router as storeRouter } from "./routes/store";
+import { AppError } from "./error";
 
 const middleware: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error instanceof AppError) {
+    res.status(error.status).json({ error: error.message });
+    return;
+  }
   if (error.type === "entity.parse.failed") {
     res.status(400).json({ error: "Bad request" });
     return;

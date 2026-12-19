@@ -1,5 +1,5 @@
-import { type RequestHandler } from "express";
 import { z, ZodType } from "zod";
+import { type RequestHandler } from "express";
 
 export const validate = <T extends ZodType>(
   schema: T,
@@ -14,6 +14,7 @@ export const validate = <T extends ZodType>(
       res.status(400).json({ error: "Validation Failed", details });
       return;
     }
+
     req.body = result.data;
     next();
   };

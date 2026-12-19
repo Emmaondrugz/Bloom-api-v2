@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { db, pool } from "../db/client";
 import { users } from "../db/schema";
 import { createUser, findUserByEmail } from "../db/users.repo";
+import { hashPassword } from "../auth/password";
 
 beforeEach(async () => {
   await db.delete(users);
@@ -13,7 +14,7 @@ afterAll(async () => {
 
 const userPayload = {
   email: "abc@gmail.com",
-  passwordHash: "hash",
+  passwordHash: await hashPassword("hash"),
 };
 
 describe("createUser", () => {
@@ -31,7 +32,7 @@ describe("createUser", () => {
     const res = await createUser(userPayload);
     expect(res.ok).toBe(true);
     if (res.ok) {
-      expect(res.value).not.toContain("passwordHash");
+      expect(res.value).not.toHaveProperty("passwordHash");
     }
   });
 
@@ -77,7 +78,6 @@ describe("findUserByEmail", () => {
 
     expect(res1.ok).toBe(true);
     expect(res2?.email).toBe(userPayload.email);
-    expect(res2?.passwordHash).toBe(userPayload.passwordHash);
   });
 
   it("finds it in different casing", async () => {

@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    fileParallelism: false,
     setupFiles: ["./src/tests/setup.ts"],
     env: {
       PORT: "4000",
