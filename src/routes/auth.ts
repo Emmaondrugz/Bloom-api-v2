@@ -17,7 +17,6 @@ const statusFor = (e: SignupError): number => {
     }
   }
 };
-
 export const router = Router();
 
 router.post("/signup", validate(signupSchema), async (req, res) => {
