@@ -1,9 +1,14 @@
 import request from "supertest";
-import { describe, it, expect } from "vitest";
-import express from "express";
+import { describe, it, expect, beforeEach } from "vitest";
 import { createApp } from "../app";
+import { db, pool } from "../db/client";
+import { users } from "../db/schema";
 
 const app = createApp();
+
+beforeEach(async () => {
+  await db.delete(users);
+});
 
 const signupPayload = {
   email: "abc@gmail.com",
@@ -30,14 +35,15 @@ const store_url = "/api/store/create-store";
 describe("POST /api/auth/signup", () => {
   it("succeeds with valid signup data", async () => {
     const res = await request(app).post(signup_url).send(signupPayload);
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(201);
+    expect(res.body.user.email).toBe(signupPayload.email);
   });
 
   it("normalizes uppercase email to lowercase", async () => {
     const res = await request(app)
       .post(signup_url)
       .send({ ...signupPayload, email: "ABC@gmail.com" });
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(201);
   });
 
   it("fails with 400 when data is invalid", async () => {
@@ -55,7 +61,7 @@ describe("POST /api/auth/signup", () => {
     const res = await request(app)
       .post(signup_url)
       .send({ ...signupPayload, role: "admin" });
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(201);
     expect(res.body.admin).toBeUndefined();
   });
 });

@@ -37,10 +37,10 @@ describe("signup", () => {
     }
   });
 
-  it("returns {ok: false, error: 'EMAIL_TAKEN'} when signup with same email twice", async () => {
+  it("returns {ok: false, error: 'Email already in use'} when signup with same email twice", async () => {
     const user1 = await signup(payload);
     const user2 = await signup(payload);
     expect(user2.ok).toBe(false);
-    if (!user2.ok) expect(user2.error).toBe("EMAIL_TAKEN");
+    if (!user2.ok) expect(user2.error).toBe("Email already in use");
   });
 });

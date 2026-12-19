@@ -53,7 +53,7 @@ describe("createUser", () => {
 
     expect(res2.ok).toBe(false);
     if (!res2.ok) {
-      expect(res2.error).toBe("EMAIL_TAKEN");
+      expect(res2.error).toBe("Email already in use");
     }
   });
 
@@ -66,7 +66,7 @@ describe("createUser", () => {
 
     expect(res2.ok).toBe(false);
     if (!res2.ok) {
-      expect(res2.error).toBe("EMAIL_TAKEN");
+      expect(res2.error).toBe("Email already in use");
     }
   });
 });
