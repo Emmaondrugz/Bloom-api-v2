@@ -1,7 +1,7 @@
 import { SESSION_TTL_MS } from "../auth/session.config";
-import { eq, and, gt } from "drizzle-orm";
 import { db } from "./client";
-import { type Session, sessions } from "./schema";
+import { eq, and, gt } from "drizzle-orm";
+import { sessions, type Session } from "./schema";
 import crypto from "node:crypto";
 
 export const hashToken = (token: string) =>
@@ -31,10 +31,13 @@ export const findSessionByToken = async (
         eq(sessions.id, hashToken(token)),
         gt(sessions.expiresAt, new Date()),
       ),
-    );
+    )
+    .limit(1);
+
   return rows[0] ?? null;
 };
 
 export const deleteSession = async (token: string): Promise<void> => {
   await db.delete(sessions).where(eq(sessions.id, hashToken(token)));
+  return;
 };
