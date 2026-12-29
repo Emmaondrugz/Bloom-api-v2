@@ -16,10 +16,10 @@ export const login = async (input: {
   Result<{ user: PublicUser; token: string; expiresAt: Date }, LoginError>
 > => {
   const email = input.email.trim().toLowerCase();
-
   const user = await findUserByEmail(email);
+
   if (!user) {
-    const password = await verifyPassword(await getDummyHash(), input.password);
+    const stall = await verifyPassword(await getDummyHash(), input.password);
     return { ok: false, error: "Invalid Credentials" };
   }
 

@@ -68,6 +68,7 @@ describe("POST /api/auth/signup", () => {
 
 describe("POST /api/auth/login", () => {
   it("succeeds with valid login data", async () => {
+    const created = await request(app).post(signup_url).send(signupPayload);
     const res = await request(app).post(login_url).send(loginPayload);
     expect(res.status).toBe(200);
   });
