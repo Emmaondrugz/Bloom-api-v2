@@ -4,7 +4,7 @@ import { signupSchema, loginSchema } from "../schemas/auth";
 import { signup } from "../auth/signup.service";
 import { login } from "../auth/login.service";
 import { statusFor, AppError } from "../error";
-import Router from "express";
+import { Router } from "express";
 import {
   SESSION_COOKIE_NAME,
   sessionCookieOptions,
